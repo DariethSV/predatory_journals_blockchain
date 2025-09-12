@@ -8,7 +8,7 @@ class PredatoryJournalContract extends fabric_contract_api_1.Contract {
         super("PredatoryJournalContract");
     }
     // Proponer una nueva revista sospechosa
-    async proposeJournal(ctx, id, name, publisher, country) {
+    async proposeJournal(ctx, id, name, publisher, country, date) {
         const exists = await ctx.stub.getState(id);
         if (exists && exists.length > 0) {
             throw new Error(`La revista con ID ${id} ya existe`);
@@ -19,7 +19,7 @@ class PredatoryJournalContract extends fabric_contract_api_1.Contract {
             Publisher: publisher,
             Country: country,
             Classification: "sospechosa",
-            Date: new Date().toISOString(),
+            Date: date,
             VotesYes: 0,
             VotesNo: 0
         };
@@ -73,9 +73,12 @@ class PredatoryJournalContract extends fabric_contract_api_1.Contract {
             throw new Error("Voto inválido: debe ser 'yes' o 'no'");
         }
         // Actualizar clasificación según los votos
-        const threshold = 2; // ejemplo: mayoría simple
+        const threshold = 2;
         if (journal.VotesYes >= threshold) {
             journal.Classification = "confirmada";
+        }
+        else if (journal.VotesNo >= threshold) {
+            journal.Classification = "rechazada";
         }
         await ctx.stub.putState(id, Buffer.from(JSON.stringify(journal)));
     }

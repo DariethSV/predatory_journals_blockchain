@@ -13,7 +13,8 @@ export class PredatoryJournalContract extends Contract {
         id: string,
         name: string,
         publisher: string,
-        country: string
+        country: string,
+        date: string
     ): Promise<void> {
         const exists = await ctx.stub.getState(id);
         if (exists && exists.length > 0) {
@@ -26,7 +27,7 @@ export class PredatoryJournalContract extends Contract {
             Publisher: publisher,
             Country: country,
             Classification: "sospechosa",
-            Date: new Date().toISOString(),
+            Date: date,
             VotesYes: 0,
             VotesNo: 0
         };
@@ -88,10 +89,10 @@ public async voteJournal(ctx: Context, id: string, vote: string): Promise<void> 
     }
 
     // Actualizar clasificación según los votos
-    const threshold = 2; // ejemplo: mayoría simple
+    const threshold = 2; 
     if (journal.VotesYes >= threshold) {
         journal.Classification = "confirmada";
-    } else {
+    } else if (journal.VotesNo >= threshold){
         journal.Classification = "rechazada";
     }
 

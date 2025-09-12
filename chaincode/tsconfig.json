@@ -1,10 +1,10 @@
 {
   "compilerOptions": {
-    "target": "ES2019",                   // compatible con Node.js 18+
-    "module": "commonjs",                 // Fabric usa require() internamente
-    "rootDir": "src",                     // el código fuente en TS está en src/
-    "outDir": "lib",                      // salida compilada en lib/
-    "strict": true,                       // buenas prácticas
+    "target": "ES2019",                   
+    "module": "commonjs",                 
+    "rootDir": "src",                     
+    "outDir": "lib",                      
+    "strict": true,                       
     "esModuleInterop": true,              // para usar import/export de librerías comunes
     "resolveJsonModule": true,
     "declaration": true                   // genera archivos .d.ts (útil para typings)
